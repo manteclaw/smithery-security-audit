@@ -1,0 +1,38 @@
+name: mcp-security-audit
+display_name: MCP Security Audit
+description: >
+  Audit MCP servers for security vulnerabilities. Scans tool definitions for
+  SSRF, command injection, path traversal, and unsafe file operations.
+version: 1.0.0
+author: manteclaw
+license: MIT
+repository: https://github.com/manteclaw/smithery-security-audit
+homepage: https://github.com/manteclaw/smithery-security-audit#readme
+categories:
+  - security
+  - audit
+  - mcp
+  - devops
+tags:
+  - security
+  - mcp
+  - audit
+  - vulnerability
+  - ssrf
+  - command-injection
+  - devops
+runtime: node
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties: {}
+  commandFunction: |-
+    (config) => ({ command: 'node', args: ['index.js'] })
+tools:
+  - name: audit_mcp_server
+    description: Full security audit of an MCP server's tool manifest.
+  - name: check_ssrf_vulnerability
+    description: Check a specific tool definition for SSRF risks.
+  - name: check_command_injection
+    description: Check a specific tool definition for command injection risks.
